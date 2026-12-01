@@ -209,7 +209,7 @@ hr.rule{border:0;height:1px;background:var(--hair2)}
 .meter span{font:400 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 
 /* ---------- load and go ---------- */
-.haul{height:380vh}
+.haul{height:560vh}
 .haul-pin{position:sticky;top:0;height:100vh;overflow:hidden}
 .haul-sky{position:absolute;inset:0;background:linear-gradient(180deg,#fbfbf8 0%,#fff6ea 62%,#fdebd2 100%)}
 .haul-sun{position:absolute;left:50%;top:58%;width:46vw;height:46vw;margin-left:-23vw;border-radius:50%;background:radial-gradient(circle,#ffd29a 0%,rgba(255,196,120,.5) 35%,transparent 68%);opacity:.9}
@@ -218,9 +218,8 @@ hr.rule{border:0;height:1px;background:var(--hair2)}
 .haul-road{position:absolute;left:0;right:0;bottom:0;height:24vh;background:linear-gradient(180deg,#d9d4ca,#c9c3b8)}
 .haul-road:before{content:"";position:absolute;left:0;right:0;top:44%;height:6px;background:repeating-linear-gradient(90deg,#fff 0 70px,transparent 70px 140px);background-position:var(--road,0) 0}
 .haul-road:after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:rgba(0,0,0,.15)}
-.truck{position:absolute;bottom:13vh;left:0;width:min(64vw,980px);will-change:transform}
-.truck img{width:100%;filter:drop-shadow(0 24px 18px rgba(0,0,0,.25))}
-.truck .shadow{position:absolute;left:6%;right:4%;bottom:-2%;height:16px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.35),transparent 70%)}
+.truck{position:absolute;bottom:calc(24vh - 2.2vh);left:0;height:min(34vh,330px);will-change:transform}
+.truck svg{height:100%;width:auto;max-width:none;display:block;overflow:visible}
 #dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .haul-copy{position:absolute;left:var(--gut);top:110px;z-index:4;max-width:560px}
 .haul-km{position:absolute;right:var(--gut);top:110px;z-index:4;text-align:right}
@@ -228,6 +227,9 @@ hr.rule{border:0;height:1px;background:var(--hair2)}
 .haul-km span{font:400 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .tankers{position:absolute;right:var(--gut);top:calc(110px + clamp(60px,7vw,120px) + 40px);z-index:4;display:flex;gap:8px}
 .tankers div{padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.85);backdrop-filter:blur(6px);box-shadow:0 0 0 1px var(--hair)}
+.tankers div{transition:background .4s,color .4s,transform .5s var(--ease)}
+.tankers div.on{background:var(--ink);color:var(--paper);transform:translateY(-4px)}
+.tankers div.on span{color:var(--sun)}
 .tankers b{display:block;font:700 14px var(--disp)}
 .tankers span{font:400 10px var(--mono);letter-spacing:.1em;color:var(--mute)}
 

@@ -1,4 +1,5 @@
 import { gsap, ScrollTrigger, THREE, reduced, touch } from './core.js';
+import { convoySVG } from './convoy.js';
 
 const $ = s => document.querySelector(s);
 const mobile = () => innerWidth < 760;
@@ -334,32 +335,50 @@ function skylineSVG(){
 function haul(){
   const sky = $('#skyline'); sky.innerHTML = skylineSVG();
   const truck = $('#truck'), road = $('#road');
+  const cv = convoySVG(); truck.innerHTML = cv.svg;
+  const svg = truck.querySelector('svg'), wheels = [...svg.querySelectorAll('.whl')], loads = [...svg.querySelectorAll('.load')];
+  const chips = [...document.querySelectorAll('.tankers > div')];
   const dust = $('#dust'), g = dust.getContext('2d'), parts = [];
   const sz = () => { dust.width = dust.clientWidth; dust.height = dust.clientHeight; }; sz(); addEventListener('resize', sz);
-  let speed = 0, lastX = 0;
-  const stages = [['Jubail yard', 'Skids secured and inspected'], ['On the road', 'Escorted, permits in the cab'], ['On site', 'Off-loaded and commissioned']];
+  let speed = 0, lastX = null, x = 0, scale = 1;
+  const stages = [['Jubail yard', 'Skids lifted on and chained down'], ['On the road', 'Escorted, permits in the cab'], ['On site', 'Off-loaded and commissioned']];
   let st = -1;
+  // loading at the yard: our skids drop onto the decks and settle
+  const loadTl = gsap.timeline({ paused: true });
+  loads.forEach((l, i) => loadTl.fromTo(l, { y: -260, opacity: 0 }, { y: 0, opacity: 1, duration: .5, ease: 'bounce.out' }, i * .12));
   ScrollTrigger.create({ trigger: '.haul', start: 'top top', end: 'bottom bottom', scrub: true, onUpdate: s => {
-    const p = s.progress, tw = truck.offsetWidth;
-    const x = -tw * .9 + p * (innerWidth + tw * 1.2);
-    truck.style.transform = `translateX(${x}px) translateY(${Math.sin(p * 120) * 1.5}px)`;
-    speed = x - lastX; lastX = x;
+    const p = s.progress, h = truck.clientHeight; scale = h / cv.height;
+    const w = cv.width * scale; svg.style.width = w + 'px';
+    loadTl.progress(Math.min(1, p / .14));
+    const x0 = innerWidth * .78 - w, drive = Math.max(0, (p - .16) / .84);
+    x = x0 + drive * (innerWidth - x0 + 40);
+    truck.style.transform = `translateX(${x}px) translateY(${drive > 0 ? Math.sin(p * 140) * 1.2 : 0}px)`;
+    if (lastX !== null) speed = x - lastX; lastX = x;
+    const deg = (x / scale) / 29 * 57.2958;
+    wheels.forEach(wl => wl.setAttribute('transform', `translate(${wl.dataset.cx} ${wl.dataset.cy}) rotate(${(deg * 29 / wl.dataset.r).toFixed(1)})`));
     sky.style.transform = `translateX(${-p * 45}%)`;
-    road.style.setProperty('--road', `${-p * 4000}px`);
-    const k = p < .3 ? 0 : p < .75 ? 1 : 2;
+    road.style.setProperty('--road', `${-drive * 6000}px`);
+    // highlight the rig passing the centre of the screen
+    const mid = innerWidth / 2;
+    cv.marks.forEach((m, i) => chips[i] && chips[i].classList.toggle('on', x + m.from * scale < mid && x + m.to * scale > mid));
+    const k = p < .18 ? 0 : p < .8 ? 1 : 2;
     if (k !== st){ st = k; gsap.timeline().to(['#haulStage', '#haulSub'], { y: -16, opacity: 0, duration: .25 })
       .add(() => { $('#haulStage').textContent = stages[k][0]; $('#haulSub').textContent = stages[k][1]; })
       .to(['#haulStage', '#haulSub'], { y: 0, opacity: 1, duration: .5, ease: 'expo.out' }); }
   }});
   gsap.ticker.add(() => {
-    const r = truck.getBoundingClientRect(), hr = dust.getBoundingClientRect();
-    if (Math.abs(speed) > .5 && r.right > 0 && r.left < innerWidth){
-      for (let i = 0; i < Math.min(6, Math.abs(speed) / 2); i++) parts.push({ x: r.left - hr.left + r.width * (.05 + Math.random() * .1), y: r.bottom - hr.top - 8, vx: -Math.random() * 2 - Math.abs(speed) * .05, vy: -Math.random() * 1.2, a: .5, s: 6 + Math.random() * 14 });
+    const hr = dust.getBoundingClientRect();
+    if (Math.abs(speed) > .5){
+      for (let i = 0; i < 4; i++){
+        const wl = wheels[Math.floor(Math.random() * wheels.length)], wx = x + (+wl.dataset.cx + 20) * scale;
+        if (wx < 0 || wx > innerWidth) continue;
+        parts.push({ x: wx - hr.left, y: truck.getBoundingClientRect().bottom - hr.top - 4, vx: -Math.random() * 2 - Math.abs(speed) * .04, vy: -Math.random() * 1.1, a: .45, s: 5 + Math.random() * 10 });
+      }
     }
     speed *= .9;
     g.clearRect(0, 0, dust.width, dust.height);
     for (let i = parts.length - 1; i >= 0; i--){
-      const q = parts[i]; q.x += q.vx; q.y += q.vy; q.s += .6; q.a -= .012;
+      const q = parts[i]; q.x += q.vx; q.y += q.vy; q.s += .5; q.a -= .012;
       if (q.a <= 0){ parts.splice(i, 1); continue; }
       g.fillStyle = `rgba(196,176,146,${q.a * .45})`; g.beginPath(); g.arc(q.x, q.y, q.s, 0, 6.283); g.fill();
     }
