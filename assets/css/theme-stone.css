@@ -49,3 +49,7 @@ body{background:radial-gradient(1400px 900px at 75% -10%,#e9e7e1 0%,var(--paper)
   .h-xl,.page-hero .h-xl{font-size:clamp(30px,10.5vw,46px)}
   .h-l{font-size:clamp(28px,8.6vw,40px)}
 }
+
+/* safety net: if scripts fail on an old phone, everything is still visible */
+.fallback .rv,.fallback .reveal,.fallback .split .c,.fallback .split .w>span,.fallback .giant>span>span{opacity:1!important;transform:none!important}
+.fallback .curtain{display:none}
