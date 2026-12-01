@@ -177,6 +177,110 @@
   </div>
 </section>
 
+<section class="how" id="how-chem">
+  <div class="how-pin">
+    <div class="how-media"><video muted loop playsinline preload="none" poster="assets/video/pump.jpg" data-src="assets/video/pump.mp4"></video><div class="badge"><b>Live clip</b><span>Circulation skid hook-up</span></div></div>
+    <div class="how-diagram">
+      <p class="tag"><b>D</b>Chemical cleaning</p>
+      <h3 class="h-l">Scaled tubes, <span class="voice">clean bore.</span></h3>
+      <svg viewBox="0 0 620 300" id="svgChem" aria-label="Chemical cleaning diagram">
+        <defs>
+          <linearGradient id="chemFl" x1="0" x2="1"><stop offset="0" id="chA" stop-color="#d6e36a"/><stop offset="1" id="chB" stop-color="#b9cf45"/></linearGradient>
+          <linearGradient id="phScale" x1="0" x2="0" y1="1" y2="0"><stop offset="0" stop-color="#e0362c"/><stop offset=".5" stop-color="#4caf50"/><stop offset="1" stop-color="#3f51b5"/></linearGradient>
+        </defs>
+        <rect x="40" y="70" width="480" height="26" fill="#b9bdc4" stroke="#0c0c0d" stroke-width="1.2"/>
+        <rect x="40" y="204" width="480" height="26" fill="#b9bdc4" stroke="#0c0c0d" stroke-width="1.2"/>
+        <rect x="40" y="96" width="480" height="108" fill="url(#chemFl)" opacity=".55" id="chemFluid"/>
+        <rect id="scaleT" x="40" y="96" width="480" height="24" fill="#8a5a2b"/>
+        <rect id="scaleB" x="40" y="180" width="480" height="24" fill="#8a5a2b"/>
+        <path class="flow" d="M40 150 H520" stroke="#0c0c0d" stroke-width="2" stroke-dasharray="14 12" fill="none"/>
+        <path d="M512 140 l12 10 l-12 10" fill="none" stroke="#0c0c0d" stroke-width="2"/>
+        <rect x="560" y="60" width="18" height="180" rx="9" fill="url(#phScale)" stroke="#0c0c0d" stroke-width="1"/>
+        <polygon id="phMark" points="582,0 594,-7 594,7" fill="#0c0c0d" transform="translate(0 150)"/>
+        <text x="569" y="54" text-anchor="middle" font-family="Geist Mono" font-size="9" fill="#77776f">pH</text>
+        <text x="280" y="262" text-anchor="middle" font-family="Geist Mono" font-size="9" fill="#77776f">HEAT EXCHANGER TUBE, LONG SECTION</text>
+      </svg>
+      <div class="meter"><div><b id="chemPh">7.0</b><span>pH in the loop</span></div><div><b id="chemScale">0%</b><span>Scale removed</span></div></div>
+      <ol class="steps" id="chemSteps"><li><b>01</b><span>Isolate and connect the skid</span></li><li><b>02</b><span>Circulate the cleaning solution</span></li><li><b>03</b><span>Neutralise and passivate</span></li><li><b>04</b><span>Rinse, inspect, report</span></li></ol>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how-hydro">
+  <div class="how-pin">
+    <div class="how-media"><img src="assets/img/ind/i09-hydrotesting.webp" alt="Hydrotest rig with gauge on a tube bundle"><div class="badge"><b>Site photo</b><span>Hydrotest on a tube bundle</span></div></div>
+    <div class="how-diagram">
+      <p class="tag"><b>E</b>Hydrotesting</p>
+      <h3 class="h-l">Pressure up. <span class="voice">Nothing moves.</span></h3>
+      <svg viewBox="0 0 620 300" id="svgHydro" aria-label="Hydrotesting diagram">
+        <rect x="40" y="200" width="70" height="50" rx="6" fill="#fff" stroke="#0c0c0d" stroke-width="1.2"/><text x="75" y="268" text-anchor="middle" font-family="Geist Mono" font-size="9" fill="#77776f">TEST PUMP</text>
+        <path d="M110 225 H150 V150 H170" fill="none" stroke="#0c0c0d" stroke-width="5"/>
+        <rect x="170" y="128" width="12" height="44" fill="#0c0c0d"/><rect x="182" y="132" width="240" height="36" fill="#cfd3d8" stroke="#0c0c0d" stroke-width="1.2"/>
+        <rect id="hydroFill" x="182" y="132" width="0" height="36" fill="#6fb7e8" opacity=".8"/>
+        <rect x="422" y="128" width="12" height="44" fill="#0c0c0d"/><rect x="434" y="128" width="8" height="44" fill="#f7931e"/>
+        <text x="302" y="196" text-anchor="middle" font-family="Geist Mono" font-size="9" fill="#77776f">PIPE SPOOL · BLIND FLANGED</text>
+        <g transform="translate(530 150)">
+          <circle r="62" fill="#fff" stroke="#0c0c0d" stroke-width="1.4"/><circle r="54" fill="none" stroke="#e1e1dc" stroke-width="8"/>
+          <path id="hydroArc" d="M-38 38 A54 54 0 1 1 38 38" fill="none" stroke="#f7931e" stroke-width="8" stroke-dasharray="254" stroke-dashoffset="254"/>
+          <line id="hydroNeedle" x1="0" y1="0" x2="0" y2="-46" stroke="#0c0c0d" stroke-width="3" stroke-linecap="round" transform="rotate(-135)"/>
+          <circle r="6" fill="#0c0c0d"/><text y="30" text-anchor="middle" font-family="Geist Mono" font-size="9" fill="#77776f">PSI</text>
+        </g>
+        <text id="hydroTag" x="530" y="245" text-anchor="middle" font-family="Geist Mono" font-size="11" fill="#77776f">STANDBY</text>
+      </svg>
+      <div class="meter"><div><b id="hydroPsi">0</b><span>psi · range 300 to 4,000</span></div><div><b id="hydroHold">00:00</b><span>Hold time, illustrative</span></div></div>
+      <ol class="steps" id="hydroSteps"><li><b>01</b><span>Fill and vent the air</span></li><li><b>02</b><span>Pressurise in stages</span></li><li><b>03</b><span>Hold and inspect joints</span></li><li><b>04</b><span>Drain with oxygen scavenger</span></li></ol>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how-decon">
+  <div class="how-pin">
+    <div class="how-media"><img src="assets/photo/decon.webp" alt="Decontamination skids and hoses on site"><div class="badge"><b>Site photo</b><span>Decontamination spread</span></div></div>
+    <div class="how-diagram">
+      <p class="tag"><b>F</b>Decontamination</p>
+      <h3 class="h-l">Hydrocarbon out, <span class="voice">gas free.</span></h3>
+      <svg viewBox="0 0 620 300" id="svgDecon" aria-label="Decontamination diagram">
+        <rect x="150" y="20" width="120" height="250" rx="60" fill="#eceef1" stroke="#0c0c0d" stroke-width="1.2"/>
+        <g stroke="#9aa0a8" stroke-width="2"><line x1="160" x2="260" y1="80" y2="80"/><line x1="160" x2="260" y1="120" y2="120"/><line x1="160" x2="260" y1="160" y2="160"/><line x1="160" x2="260" y1="200" y2="200"/></g>
+        <g id="vapour"></g>
+        <text x="210" y="290" text-anchor="middle" font-family="Geist Mono" font-size="9" fill="#77776f">COLUMN · VAPOUR PHASE</text>
+        <path d="M60 250 H150" stroke="#0c0c0d" stroke-width="5" fill="none"/><path class="flow" d="M60 250 H150" stroke="#f7931e" stroke-width="2.5" stroke-dasharray="10 10" fill="none"/>
+        <text x="60" y="240" font-family="Geist Mono" font-size="9" fill="#77776f">STEAM AND CHEMICAL IN</text>
+        <rect x="340" y="60" width="240" height="170" rx="12" fill="#121213"/>
+        <text x="360" y="92" font-family="Geist Mono" font-size="11" fill="#9a9993">LEL</text><text id="lelVal" x="560" y="92" text-anchor="end" font-family="Geist Mono" font-size="22" fill="#f7931e">40%</text>
+        <rect x="360" y="102" width="200" height="8" rx="4" fill="#2a2a2c"/><rect id="lelBar" x="360" y="102" width="200" height="8" rx="4" fill="#f7931e"/>
+        <text x="360" y="142" font-family="Geist Mono" font-size="11" fill="#9a9993">H₂S</text><text id="h2sVal" x="560" y="142" text-anchor="end" font-family="Geist Mono" font-size="22" fill="#f7931e">150 ppm</text>
+        <rect x="360" y="152" width="200" height="8" rx="4" fill="#2a2a2c"/><rect id="h2sBar" x="360" y="152" width="200" height="8" rx="4" fill="#f7931e"/>
+        <text id="gasTag" x="460" y="206" text-anchor="middle" font-family="Geist Mono" font-size="14" fill="#e0362c">NOT SAFE FOR ENTRY</text>
+      </svg>
+      <div class="meter"><div><b id="deconLel">40%</b><span>LEL, illustrative</span></div><div><b id="deconH2s">150</b><span>H₂S ppm, illustrative</span></div></div>
+      <ol class="steps" id="deconSteps"><li><b>01</b><span>Isolate and blind</span></li><li><b>02</b><span>Vapour phase circulation</span></li><li><b>03</b><span>Monitor LEL and H₂S</span></li><li><b>04</b><span>Gas free, handed over</span></li></ol>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how-tank">
+  <div class="how-pin">
+    <div class="how-media"><img src="assets/img/ind/i05-tank-neutralisation.webp" alt="Robotic tank cleaning crawler"><div class="badge"><b>Site photo</b><span>Robotic tank cleaning crawler</span></div></div>
+    <div class="how-diagram">
+      <p class="tag"><b>G</b>Tank neutralisation</p>
+      <h3 class="h-l">Sludge out. <span class="voice">Nobody in.</span></h3>
+      <svg viewBox="0 0 620 300" id="svgTank" aria-label="Tank cleaning diagram">
+        <defs><clipPath id="tankClip"><rect x="60" y="40" width="340" height="220" rx="8"/></clipPath></defs>
+        <rect x="60" y="40" width="340" height="220" rx="8" fill="#fff" stroke="#0c0c0d" stroke-width="1.4"/>
+        <g clip-path="url(#tankClip)"><path id="sludge" d="M60 260 V200 Q140 186 230 200 T400 196 V260 Z" fill="#4a3a28"/></g>
+        <path d="M230 20 V108" stroke="#0c0c0d" stroke-width="5"/>
+        <g id="nozzle" transform="translate(230 120)"><g id="jets" stroke="#6fb7e8" stroke-width="2.5" stroke-linecap="round"></g><circle r="12" fill="#0c0c0d"/></g>
+        <path d="M400 236 H470 V200 H520" stroke="#0c0c0d" stroke-width="6" fill="none"/><path class="flow" d="M400 236 H470 V200 H520" stroke="#8a6a44" stroke-width="3" stroke-dasharray="10 10" fill="none"/>
+        <image href="assets/cut/tanker-vac.webp" x="500" y="150" width="120" height="70" preserveAspectRatio="xMidYMax meet"/>
+        <text x="230" y="282" text-anchor="middle" font-family="Geist Mono" font-size="9" fill="#77776f">STORAGE TANK · NO MANWAY ENTRY</text>
+      </svg>
+      <div class="meter"><div><b id="tankSl">0%</b><span>Sludge recovered</span></div><div><b>0</b><span>People inside the tank</span></div></div>
+      <ol class="steps" id="tankSteps"><li><b>01</b><span>Rig the 3D nozzle</span></li><li><b>02</b><span>Jet and desludge</span></li><li><b>03</b><span>Neutralise the residue</span></li><li><b>04</b><span>Inspect by robot</span></li></ol>
+    </div>
+  </div>
+</section>
+
 <!-- 06 · Load and go -->
 <section class="haul" id="haul">
   <div class="haul-pin">

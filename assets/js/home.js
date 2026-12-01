@@ -476,7 +476,66 @@ function orbit(){
   const row = CLIENTS.map(c => `<img src="assets/clients/${c}.png" alt="">`).join(''); $('#logoRow').innerHTML = row + row;
 }
 
+/* ==========================================================================
+   05 · More explainers: chemical cleaning, hydrotesting, decontamination, tank cleaning
+   ========================================================================== */
+function howMore(){
+  const on = (sel, fn) => ScrollTrigger.create({ trigger: sel, start: 'top top', end: 'bottom bottom', scrub: true, onUpdate: s => fn(s.progress) });
+  const clamp = v => Math.min(1, Math.max(0, v));
+  const mix = (a, b, t) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(',')})`;
+
+  // D · chemical cleaning: scale thins while acid circulates, then the loop is neutralised back to pH 7
+  on('#how-chem', p => {
+    const dissolve = clamp((p - .25) / .4), neut = clamp((p - .62) / .25);
+    const th = 24 * (1 - dissolve);
+    $('#scaleT').setAttribute('height', th); $('#scaleB').setAttribute('y', 204 - th); $('#scaleB').setAttribute('height', th);
+    const ph = p < .25 ? 7 : 7 - 5 * clamp((p - .25) / .08) + 5 * neut;
+    $('#phMark').setAttribute('transform', `translate(0 ${240 - ph / 14 * 180})`);
+    $('#chemPh').textContent = ph.toFixed(1); $('#chemScale').textContent = Math.round(dissolve * 100) + '%';
+    $('#chA').setAttribute('stop-color', mix([214, 227, 106], [140, 200, 235], neut)); $('#chB').setAttribute('stop-color', mix([185, 207, 69], [120, 185, 228], neut));
+    stepper($('#chemSteps'), p);
+  });
+
+  // E · hydrotesting: fill, pressurise, hold, drain
+  on('#how-hydro', p => {
+    const fill = clamp(p / .22), press = clamp((p - .22) / .25), hold = clamp((p - .47) / .33), drain = clamp((p - .82) / .18);
+    $('#hydroFill').setAttribute('width', 240 * fill * (1 - drain));
+    const lvl = press * (1 - drain);                       // gauge shows 0 to 75 percent of the 4,000 psi scale
+    $('#hydroNeedle').setAttribute('transform', `rotate(${-135 + lvl * .75 * 270})`);
+    $('#hydroArc').setAttribute('stroke-dashoffset', 254 * (1 - lvl * .75));
+    $('#hydroPsi').textContent = Math.round(lvl * 3000).toLocaleString('en-US');
+    const mins = Math.round(hold * 30); $('#hydroHold').textContent = `00:${String(mins).padStart(2, '0')}`;
+    $('#hydroTag').textContent = drain > 0 ? 'PASS · DRAINING' : hold > 0 ? 'HOLDING · NO DROP' : press > 0 ? 'PRESSURISING' : fill > 0 ? 'FILLING' : 'STANDBY';
+    stepper($('#hydroSteps'), p);
+  });
+
+  // F · decontamination: vapour rises through the trays, LEL and H2S fall to zero
+  const vap = $('#vapour'), bubbles = [];
+  for (let i = 0; i < 26; i++){ const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); c.setAttribute('r', 3 + Math.random() * 4); c.setAttribute('fill', '#f7931e'); c.setAttribute('opacity', .55); vap.appendChild(c); bubbles.push({ c, x: 168 + Math.random() * 84, o: Math.random() }); }
+  let decP = 0;
+  gsap.ticker.add(t => bubbles.forEach(b => { const y = 260 - ((t * 40 + b.o * 240) % 240); b.c.setAttribute('cx', b.x + Math.sin(t * 2 + b.o * 9) * 4); b.c.setAttribute('cy', y); b.c.setAttribute('fill', decP > .85 ? '#6fb7e8' : '#f7931e'); b.c.setAttribute('opacity', decP > .15 ? .55 : .1); }));
+  on('#how-decon', p => {
+    decP = p; const k = clamp((p - .2) / .6);
+    const lel = Math.round(40 * (1 - k)), h2s = Math.round(150 * (1 - k));
+    $('#lelVal').textContent = lel + '%'; $('#h2sVal').textContent = h2s + ' ppm'; $('#deconLel').textContent = lel + '%'; $('#deconH2s').textContent = h2s;
+    $('#lelBar').setAttribute('width', 200 * (1 - k)); $('#h2sBar').setAttribute('width', 200 * (1 - k));
+    $('#gasTag').textContent = k >= 1 ? 'GAS FREE · ENTRY PERMIT' : 'NOT SAFE FOR ENTRY'; $('#gasTag').setAttribute('fill', k >= 1 ? '#4caf50' : '#e0362c');
+    stepper($('#deconSteps'), p);
+  });
+
+  // G · tank cleaning: the 3D nozzle sweeps, the sludge bed drops, nobody enters the tank
+  const jets = $('#jets'); for (let i = 0; i < 8; i++){ const l = document.createElementNS('http://www.w3.org/2000/svg', 'line'); l.setAttribute('x1', 0); l.setAttribute('y1', 0); jets.appendChild(l); }
+  let tankP = 0;
+  gsap.ticker.add(t => { const run = tankP > .2 && tankP < .9; [...jets.children].forEach((l, i) => { const a = t * 2.2 + i * .785; l.setAttribute('x2', Math.cos(a) * (run ? 120 : 0)); l.setAttribute('y2', Math.sin(a) * (run ? 80 : 0)); l.setAttribute('opacity', run ? .75 : 0); }); });
+  on('#how-tank', p => {
+    tankP = p; const k = clamp((p - .2) / .65), y = 200 + k * 54;
+    $('#sludge').setAttribute('d', `M60 260 V${y} Q140 ${y - 14 * (1 - k)} 230 ${y} T400 ${y - 4 * (1 - k)} V260 Z`);
+    $('#tankSl').textContent = Math.round(k * 100) + '%';
+    stepper($('#tankSteps'), p);
+  });
+}
+
 /* ---------- boot ---------- */
-headline(); strip(); dive(); videos(); reel(); how(); haul(); fleet(); orbit();
+headline(); strip(); dive(); videos(); reel(); how(); howMore(); haul(); fleet(); orbit();
 swarm(); flag();
 addEventListener('load', () => ScrollTrigger.refresh());
