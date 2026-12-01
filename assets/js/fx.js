@@ -10,16 +10,16 @@ function dots(){
   const c = document.createElement('canvas'); c.id = 'dots'; document.body.prepend(c);
   const g = c.getContext('2d');
   let W = 0, H = 0, dpr = 1, P = [];
-  const N = () => Math.round(Math.min(2600, (innerWidth * innerHeight) / (touch ? 1300 : 650)));
-  const palette = [[236, 235, 230], [236, 235, 230], [236, 235, 230], [247, 147, 30], [138, 141, 255]];
+  const N = () => Math.round(Math.min(4200, (innerWidth * innerHeight) / (touch ? 900 : 380)));
+  const palette = [[34, 33, 31], [34, 33, 31], [58, 55, 50], [247, 147, 30], [30, 30, 176]];   // ink ants, a few orange and brand blue
   const build = () => {
     dpr = Math.min(devicePixelRatio, 2); W = innerWidth; H = innerHeight;
     c.width = W * dpr; c.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
     P = Array.from({ length: N() }, () => {
       const col = palette[Math.floor(Math.random() * palette.length)];
-      return { hx: Math.random() * W, hy: Math.random() * H, x: 0, y: 0, vx: 0, vy: 0, r: .5 + Math.random() * 1.6,
+      return { hx: Math.random() * W, hy: Math.random() * H, x: 0, y: 0, vx: 0, vy: 0, r: .45 + Math.random() * 1.15,
         orb: 4 + Math.random() * 18, sp: (.2 + Math.random() * .6) * (Math.random() < .5 ? -1 : 1), ph: Math.random() * 6.28,
-        depth: .2 + Math.random() * .8, a: .18 + Math.random() * .5, col };
+        depth: .2 + Math.random() * .8, a: .14 + Math.random() * .34, col };
     });
     P.forEach(p => { p.x = p.hx; p.y = p.hy; });
   };

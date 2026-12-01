@@ -1,0 +1,44 @@
+/* ==========================================================================
+   Theme: stone. A soft grey a step darker than white, so the page has depth
+   without going dark. Layered over site.css; remove this <link> to return
+   to the white paper theme.
+   ========================================================================== */
+:root{
+  --paper:#dedcd5; --paper2:#d3d1c9; --ink:#121213; --ink2:#2c2c2e; --mute:#5f5e58;
+  --hair:rgba(18,18,19,.12); --hair2:rgba(18,18,19,.24);
+  --surface:#ebe9e3; --surface2:#f3f1ec; --glow:rgba(247,147,30,.45);
+}
+body{background:radial-gradient(1400px 900px at 75% -10%,#e9e7e1 0%,var(--paper) 55%,#d4d2ca 100%) fixed,var(--paper)}
+
+/* surfaces sit a shade lighter than the stone */
+.strip{background:rgba(233,231,225,.65)}
+.card3d,.item,.facility div,.close-grid a,.close-grid div,.people div,.tankers div,.logo3d{background:var(--surface);box-shadow:0 0 0 1px var(--hair),0 30px 60px -32px rgba(40,36,28,.45)}
+.steps li{background:rgba(243,241,236,.75)}
+.clip .live,.how-media .badge{background:rgba(243,241,236,.92)}
+.roles span{background:rgba(243,241,236,.8)}
+.svc-index{background:rgba(222,220,213,.86)}
+.nav.glass{background:rgba(226,224,218,.78)}
+.form input,.form select,.form textarea{background:var(--surface2)}
+.foot{background:rgba(214,212,204,.9)}
+.unit .spec{background:linear-gradient(180deg,var(--paper),transparent)}
+.haul-sky{background:linear-gradient(180deg,#dedcd5 0%,#eadfcd 62%,#f0d9b6 100%)}
+.haul-road{background:linear-gradient(180deg,#c9c3b6,#b9b2a4)}
+.curtain i:nth-child(2n){background:#1d1d20}
+
+/* page swarm sits with the crystal layer */
+#dots{position:fixed;inset:0;width:100vw;height:100vh;z-index:1;pointer-events:none}
+
+/* ---------- landing letters ---------- */
+.split .w{overflow:visible}
+.split .c{display:inline-block;will-change:transform}
+.split[data-letters]{cursor:pointer}
+
+/* ---------- card glare, glow and corner sparks ---------- */
+.fx-card{--gx:50%;--gy:50%}
+.fx-card:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.6px;pointer-events:none;z-index:6;opacity:0;transition:opacity .45s;
+  background:radial-gradient(260px circle at var(--gx) var(--gy),rgba(255,190,90,1),rgba(247,147,30,.6) 30%,rgba(247,147,30,.1) 60%,transparent 75%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.fx-card:hover:before{opacity:1}
+.fx-card{transition:box-shadow .5s,transform .5s var(--ease)}
+.fx-card:hover{box-shadow:0 0 0 1px rgba(247,147,30,.45),0 0 46px -6px var(--glow),0 30px 60px -30px rgba(40,36,28,.5)}
+#sparks{position:fixed;inset:0;width:100vw;height:100vh;z-index:250;pointer-events:none}
