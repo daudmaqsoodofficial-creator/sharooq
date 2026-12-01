@@ -1,4 +1,4 @@
-import { gsap, ScrollTrigger, THREE, reduced, touch } from './core.js';
+import { gsap, ScrollTrigger, THREE, reduced, touch, pic } from './core.js';
 
 const $ = s => document.querySelector(s);
 const mobile = () => innerWidth < 760;
@@ -68,7 +68,7 @@ async function swarm(){
   // sample each cut-out into particle targets with its own colours
   const shapes = [];
   for (const [file] of MACHINES){
-    const img = await loadImg(`assets/cut/${file}.webp`);
+    const img = await loadImg(pic(`assets/cut/${file}.webp`));
     const cw = 170, ch = Math.round(cw * img.height / img.width);
     const cv = document.createElement('canvas'); cv.width = cw; cv.height = ch;
     const g = cv.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0, cw, ch);
@@ -210,7 +210,7 @@ function dive(){
   const offs = SERVICES.map((s, i) => base[i % base.length]);
   const cards = SERVICES.map((s, i) => {
     const f = document.createElement('figure'); f.className = 'card3d glare' + (s[3] ? ' sub' : '');
-    f.innerHTML = `<img src="assets/img/${s[2]}.webp" alt="${s[0]}" loading="lazy"><figcaption><b>${s[0]}</b><span>${s[3] ? 'ISD · ' : ''}${label(s, i)}</span></figcaption>`;
+    f.innerHTML = `<img src="${pic(`assets/img/${s[2]}.webp`)}" alt="${s[0]}" loading="lazy"><figcaption><b>${s[0]}</b><span>${s[3] ? 'ISD · ' : ''}${label(s, i)}</span></figcaption>`;
     world.appendChild(f); return f;
   });
   const head = $('.dive-head');
@@ -340,7 +340,7 @@ const RIGS = [
 function haul(){
   const sky = $('#skyline'); sky.innerHTML = skylineSVG();
   const truck = $('#truck'), road = $('#road');
-  truck.innerHTML = RIGS.map(r => `<div class="rig"><img src="assets/cut/${r.file}.webp" alt="" draggable="false"><img class="decal" src="assets/img/logo-color.png" alt="" style="left:${r.decal.left}%;top:${r.decal.top}%;width:${r.decal.width}%"></div>`).join('');
+  truck.innerHTML = RIGS.map(r => `<div class="rig"><img src="${pic(`assets/cut/${r.file}.webp`)}" alt="" draggable="false"><img class="decal" src="assets/img/logo-color.png" alt="" style="left:${r.decal.left}%;top:${r.decal.top}%;width:${r.decal.width}%"></div>`).join('');
   const rigs = [...truck.querySelectorAll('.rig')], chips = [...document.querySelectorAll('.tankers > div')];
   const dust = $('#dust'), g = dust.getContext('2d'), parts = [];
   let speed = 0, lastX = null, x = 0, total = 0;
@@ -407,7 +407,7 @@ const FLEET = [
 function fleet(){
   const t = $('#fleetTrack');
   t.innerHTML = FLEET.map((f, i) => `<article class="unit" data-cursor="${f[1]}"><span class="no">№ ${String(i+1).padStart(2,'0')}</span>
-    <div class="pedestal"><img class="m" src="assets/cut/${f[0]}.webp" alt="${f[1]}" loading="lazy"><img class="r" src="assets/cut/${f[0]}.webp" alt="" aria-hidden="true" loading="lazy"></div>
+    <div class="pedestal"><img class="m" src="${pic(`assets/cut/${f[0]}.webp`)}" alt="${f[1]}" loading="lazy"><img class="r" src="${pic(`assets/cut/${f[0]}.webp`)}" alt="" aria-hidden="true" loading="lazy"></div>
     <div class="spec"><div><b>${f[1]}</b><span>${f[3]}</span></div><div class="rg">${f[2]}</div></div></article>`).join('');
   gsap.to(t, { x: () => -(t.scrollWidth - innerWidth + 40), ease: 'none',
     scrollTrigger: { trigger: '.fleet', start: 'top top', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true } });
@@ -541,6 +541,6 @@ function howMore(){
 }
 
 /* ---------- boot ---------- */
-headline(); strip(); dive(); videos(); reel(); how(); howMore(); haul(); fleet(); orbit();
-swarm(); flag();
+[headline, strip, dive, videos, reel, how, howMore, haul, fleet, orbit].forEach(f => { try { f(); } catch (e) { console.warn('home:', f.name, e); } });
+swarm().catch(e => console.warn('swarm', e)); flag().catch(e => console.warn('flag', e));
 addEventListener('load', () => ScrollTrigger.refresh());

@@ -1,11 +1,16 @@
 /* Shared engine for every page: smooth scroll, crystal background, cursor, nav, reveals, transitions. */
-import * as THREE from 'three';
+import * as THREE from '../vendor/three.module.js';
 import { letters } from './fx.js';
 
 const gsap = window.gsap, ScrollTrigger = window.ScrollTrigger;
 gsap.registerPlugin(ScrollTrigger);
 export const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const touch = matchMedia('(hover: none)').matches;
+// phones get the light copies in assets/m/ (800 px photos, 640 px cut-outs)
+export const small = matchMedia('(max-width: 760px)').matches;
+export const pic = p => small ? p.replace(/^assets\/(img|photo|cut)\//, 'assets/m/$1/') : p;
+if (small) document.querySelectorAll('img[src^="assets/img/"]:not([src$=".png"]), img[src^="assets/photo/"], img[src^="assets/cut/"]').forEach(i => i.src = pic(i.getAttribute('src')));
+if (small) document.querySelectorAll('svg image[href^="assets/cut/"]').forEach(i => i.setAttribute('href', pic(i.getAttribute('href'))));
 
 /* ---------- smooth scroll, wired into ScrollTrigger ---------- */
 export const lenis = new window.Lenis({ duration: 1.15, easing: t => 1 - Math.pow(1 - t, 4), smoothWheel: !reduced });
@@ -150,6 +155,8 @@ function clock(){
   const tick = () => el.forEach(e => e.textContent = f.format(new Date()) + ' AST'); tick(); setInterval(tick, 20000);
 }
 
-crystal(); cursor(); nav(); reveals(); curtain(); clock();
+// each part runs on its own, so one failure (for example no WebGL on an old phone) never blanks the page
+[crystal, cursor, nav, reveals, curtain, clock].forEach(f => { try { f(); } catch (e) { console.warn('core:', f.name, e); } });
+window.__sharooqReady = true; document.documentElement.classList.remove("fallback");
 addEventListener('load', () => ScrollTrigger.refresh());
 export { gsap, ScrollTrigger, THREE };

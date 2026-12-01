@@ -1,4 +1,4 @@
-import { gsap, ScrollTrigger, lenis } from './core.js';
+import { gsap, ScrollTrigger, lenis, pic } from './core.js';
 
 const $ = s => document.querySelector(s);
 
@@ -35,7 +35,7 @@ function services(){
   list.innerHTML = SVC.map((s, i) => `<article class="svc" id="${s[0]}">
     <div class="svc-media glare">${s[2] === 'video'
       ? `<video muted loop playsinline preload="none" data-src="assets/${s[3]}" poster="assets/${s[3].replace('.mp4', '.jpg')}" data-parallax></video>`
-      : `<img src="assets/${s[3]}" alt="${s[1]}" loading="lazy" data-parallax>`}<span class="num">${String(i + 1).padStart(2, '0')}</span></div>
+      : `<img src="${pic('assets/' + s[3])}" alt="${s[1]}" loading="lazy" data-parallax>`}<span class="num">${String(i + 1).padStart(2, '0')}</span></div>
     <div><p class="tag"><b>${String(i + 1).padStart(2, '0')}</b>${i < 6 ? 'Contracting services' : i < 11 ? 'Equipment and supply' : 'Industrial services division'}</p>
       <h2>${s[1]}</h2><p class="lede">${s[4]}</p><ul>${s[5].map(b => `<li>${b}</li>`).join('')}</ul>${s[6] ? `<p class="note">${s[6]}</p>` : ''}</div></article>`).join('');
   const idx = $('#svcIndex');
@@ -85,7 +85,7 @@ function equipment(){
     <span class="k">№ ${String(i + 1).padStart(2, '0')}</span>
     <div class="ph ${e[1] === 'photo' ? 'photo' : ''}">${e[1] === 'type'
       ? `<span style="font:400 italic 120px/1 var(--voice);color:var(--sun)">${e[2]}</span>`
-      : `<img src="assets/${e[1] === 'cut' ? 'cut' : 'photo'}/${e[2]}.webp" alt="${e[3]}" loading="lazy">`}</div>
+      : `<img src="${pic(`assets/${e[1] === 'cut' ? 'cut' : 'photo'}/${e[2]}.webp`)}" alt="${e[3]}" loading="lazy">`}</div>
     <h3>${e[3]}</h3><div class="rg">${e[4]}</div><p>${e[5]}</p></article>`).join('');
   const items = [...cat.children];
   gsap.from(items, { y: 60, opacity: 0, duration: 1, ease: 'expo.out', stagger: .05, scrollTrigger: { trigger: cat, start: 'top 85%' } });
