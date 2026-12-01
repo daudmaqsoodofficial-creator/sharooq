@@ -218,7 +218,8 @@ hr.rule{border:0;height:1px;background:var(--hair2)}
 .haul-road{position:absolute;left:0;right:0;bottom:0;height:24vh;background:linear-gradient(180deg,#d9d4ca,#c9c3b8)}
 .haul-road:before{content:"";position:absolute;left:0;right:0;top:44%;height:6px;background:repeating-linear-gradient(90deg,#fff 0 70px,transparent 70px 140px);background-position:var(--road,0) 0}
 .haul-road:after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:rgba(0,0,0,.15)}
-.truck{position:absolute;bottom:calc(24vh - 2.2vh);left:0;height:min(34vh,330px);will-change:transform}
+.truck{position:absolute;bottom:calc(24vh - 2.2vh);left:0;height:min(29vh,290px);will-change:transform}
+.haul-copy .h-l{font-size:clamp(32px,4.4vw,72px)}
 .truck svg{height:100%;width:auto;max-width:none;display:block;overflow:visible}
 #dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .haul-copy{position:absolute;left:var(--gut);top:110px;z-index:4;max-width:560px}
