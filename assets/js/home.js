@@ -1,5 +1,4 @@
 import { gsap, ScrollTrigger, THREE, reduced, touch } from './core.js';
-import { convoySVG } from './convoy.js';
 
 const $ = s => document.querySelector(s);
 const mobile = () => innerWidth < 760;
@@ -332,49 +331,55 @@ function skylineSVG(){
   }
   return `<svg viewBox="0 0 ${x} ${H}" preserveAspectRatio="none"><path d="${d}" fill="#0c0c0d" opacity=".11"/>${extra}</svg>`;
 }
+/* real, free-licence photographs (Pexels): a flatbed shot on an Eastern Province highway and a polished steel tanker,
+   both in straight side view. They face left, so the convoy drives right to left. Our logo sits on each cab door. */
+const RIGS = [
+  { file: 'flatbed-ksa', w: 1600, h: 456, wheel: 114, decal: { left: 12.2, top: 10, width: 8.5 }, chip: 1 },
+  { file: 'tanker-steel', w: 1600, h: 275, wheel: 97, decal: { left: 16.3, top: 40, width: 5.6 }, chip: 4 },
+];
 function haul(){
   const sky = $('#skyline'); sky.innerHTML = skylineSVG();
   const truck = $('#truck'), road = $('#road');
-  const cv = convoySVG(); truck.innerHTML = cv.svg;
-  const svg = truck.querySelector('svg'), wheels = [...svg.querySelectorAll('.whl')], loads = [...svg.querySelectorAll('.load')];
-  const chips = [...document.querySelectorAll('.tankers > div')];
+  truck.innerHTML = RIGS.map(r => `<div class="rig"><img src="assets/cut/${r.file}.webp" alt="" draggable="false"><img class="decal" src="assets/img/logo-color.png" alt="" style="left:${r.decal.left}%;top:${r.decal.top}%;width:${r.decal.width}%"></div>`).join('');
+  const rigs = [...truck.querySelectorAll('.rig')], chips = [...document.querySelectorAll('.tankers > div')];
   const dust = $('#dust'), g = dust.getContext('2d'), parts = [];
-  const sz = () => { dust.width = dust.clientWidth; dust.height = dust.clientHeight; }; sz(); addEventListener('resize', sz);
-  let speed = 0, lastX = null, x = 0, scale = 1;
-  const stages = [['Jubail yard', 'Skids lifted on and chained down'], ['On the road', 'Escorted, permits in the cab'], ['On site', 'Off-loaded and commissioned']];
+  let speed = 0, lastX = null, x = 0, total = 0;
+  const layout = () => {
+    dust.width = dust.clientWidth; dust.height = dust.clientHeight;
+    const hf = Math.min(innerHeight * .3, 300), s = hf / RIGS[0].h, gap = Math.max(80, innerWidth * .08);
+    total = 0;
+    rigs.forEach((el, i) => {                                      // same wheel size on both photos, so the scale is true
+      const r = RIGS[i], k = s * (RIGS[0].wheel / r.wheel), w = r.w * k;
+      el.style.width = w + 'px'; el.style.height = r.h * k + 'px'; el.style.marginRight = i < rigs.length - 1 ? gap + 'px' : '0';
+      total += w + (i < rigs.length - 1 ? gap : 0);
+    });
+  };
+  layout(); addEventListener('resize', layout);
+  const stages = [['Jubail yard', 'Loads checked and strapped'], ['On the road', 'Escorted, permits in the cab'], ['On site', 'Off-loaded and commissioned']];
   let st = -1;
-  // loading at the yard: our skids drop onto the decks and settle
-  const loadTl = gsap.timeline({ paused: true });
-  loads.forEach((l, i) => loadTl.fromTo(l, { y: -260, opacity: 0 }, { y: 0, opacity: 1, duration: .5, ease: 'bounce.out' }, i * .12));
   ScrollTrigger.create({ trigger: '.haul', start: 'top top', end: 'bottom bottom', scrub: true, onUpdate: s => {
-    const p = s.progress, h = truck.clientHeight; scale = h / cv.height;
-    const w = cv.width * scale; svg.style.width = w + 'px';
-    loadTl.progress(Math.min(1, p / .14));
-    const x0 = innerWidth * .78 - w, drive = Math.max(0, (p - .16) / .84);
-    x = x0 + drive * (innerWidth - x0 + 40);
-    truck.style.transform = `translateX(${x}px) translateY(${drive > 0 ? Math.sin(p * 140) * 1.2 : 0}px)`;
+    const p = s.progress;
+    x = innerWidth + 20 - p * (innerWidth + total + 60);             // enters from the right, leaves on the left
+    truck.style.transform = `translateX(${x}px)`;
+    rigs.forEach((el, i) => el.style.transform = `translateY(${Math.sin(p * 160 + i * 1.7) * 1.1}px)`);
     if (lastX !== null) speed = x - lastX; lastX = x;
-    const deg = (x / scale) / 29 * 57.2958;
-    wheels.forEach(wl => wl.setAttribute('transform', `translate(${wl.dataset.cx} ${wl.dataset.cy}) rotate(${(deg * 29 / wl.dataset.r).toFixed(1)})`));
-    sky.style.transform = `translateX(${-p * 45}%)`;
-    road.style.setProperty('--road', `${-drive * 6000}px`);
-    // highlight the rig passing the centre of the screen
-    const mid = innerWidth / 2;
-    cv.marks.forEach((m, i) => chips[i] && chips[i].classList.toggle('on', x + m.from * scale < mid && x + m.to * scale > mid));
-    const k = p < .18 ? 0 : p < .8 ? 1 : 2;
+    sky.style.transform = `translateX(${-(1 - p) * 45}%)`;
+    road.style.setProperty('--road', `${p * 6000}px`);
+    const mid = innerWidth / 2; let off = 0;
+    chips.forEach(c => c.classList.remove('on'));
+    rigs.forEach((el, i) => { const w = el.offsetWidth; if (x + off < mid && x + off + w > mid && chips[RIGS[i].chip]) chips[RIGS[i].chip].classList.add('on'); off += w + parseFloat(el.style.marginRight || 0); });
+    const k = p < .2 ? 0 : p < .8 ? 1 : 2;
     if (k !== st){ st = k; gsap.timeline().to(['#haulStage', '#haulSub'], { y: -16, opacity: 0, duration: .25 })
       .add(() => { $('#haulStage').textContent = stages[k][0]; $('#haulSub').textContent = stages[k][1]; })
       .to(['#haulStage', '#haulSub'], { y: 0, opacity: 1, duration: .5, ease: 'expo.out' }); }
   }});
+  // dust kicks up behind the rear axles of whichever rig is on screen
   gsap.ticker.add(() => {
     const hr = dust.getBoundingClientRect();
-    if (Math.abs(speed) > .5){
-      for (let i = 0; i < 4; i++){
-        const wl = wheels[Math.floor(Math.random() * wheels.length)], wx = x + (+wl.dataset.cx + 20) * scale;
-        if (wx < 0 || wx > innerWidth) continue;
-        parts.push({ x: wx - hr.left, y: truck.getBoundingClientRect().bottom - hr.top - 4, vx: -Math.random() * 2 - Math.abs(speed) * .04, vy: -Math.random() * 1.1, a: .45, s: 5 + Math.random() * 10 });
-      }
-    }
+    if (Math.abs(speed) > .5) rigs.forEach(el => {
+      const r = el.getBoundingClientRect(); if (r.right < 0 || r.left > innerWidth) return;
+      for (let i = 0; i < 3; i++) parts.push({ x: r.right - r.width * (.04 + Math.random() * .3) - hr.left, y: r.bottom - hr.top - 4, vx: Math.random() * 2 + Math.abs(speed) * .04, vy: -Math.random() * 1.1, a: .42, s: 5 + Math.random() * 10 });
+    });
     speed *= .9;
     g.clearRect(0, 0, dust.width, dust.height);
     for (let i = parts.length - 1; i >= 0; i--){

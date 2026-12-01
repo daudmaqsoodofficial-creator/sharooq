@@ -19,5 +19,21 @@
   "license": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:ChelProm_Front-end_single-bucket_loaders_PK-27.jpg",
   "author": "U.S. Marine Corps photo by Sgt. Andrew D. Pendracki"
+ },
+ {
+  "file": "flatbed-ksa",
+  "title": "Flatbed truck on a desert highway in Eastern Province, Saudi Arabia",
+  "license": "Pexels License (free commercial use, no attribution required)",
+  "source": "https://www.pexels.com/photo/30484147/",
+  "author": "Pexels contributor",
+  "edits": "cropped, background removed, Sharooq logo decal added"
+ },
+ {
+  "file": "tanker-steel",
+  "title": "Modern white semi-truck with polished tanker trailer",
+  "license": "Pexels License (free commercial use, no attribution required)",
+  "source": "https://www.pexels.com/photo/40362574/",
+  "author": "Pexels contributor",
+  "edits": "cropped, background removed, third-party name painted out, Sharooq logo decal added"
  }
 ]
