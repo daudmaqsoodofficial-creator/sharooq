@@ -42,3 +42,10 @@ body{background:radial-gradient(1400px 900px at 75% -10%,#e9e7e1 0%,var(--paper)
 .fx-card{transition:box-shadow .5s,transform .5s var(--ease)}
 .fx-card:hover{box-shadow:0 0 0 1px rgba(247,147,30,.45),0 0 46px -6px var(--glow),0 30px 60px -30px rgba(40,36,28,.5)}
 #sparks{position:fixed;inset:0;width:100vw;height:100vh;z-index:250;pointer-events:none}
+
+/* small phones: never split a word inside a heading, and let big headings scale with the screen */
+.split .w{white-space:nowrap}
+@media (max-width:480px){
+  .h-xl,.page-hero .h-xl{font-size:clamp(30px,10.5vw,46px)}
+  .h-l{font-size:clamp(28px,8.6vw,40px)}
+}
