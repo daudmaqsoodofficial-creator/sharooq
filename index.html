@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sharooq Al Jubail · Industrial & Contracting Services</title>
+<meta name="description" content="Sharooq Al Jubail International General Contracting Est. Saudi owned, sixteen years in the Kingdom. Equipment rental, dewatering, hydro jetting, chemical cleaning, manpower and civil works. ISO 9001, 14001, 45001.">
+<link rel="icon" href="assets/img/logo-color.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Serif+Display:ital@0;1&family=Hanken+Grotesk:wght@400;500;600&family=Geist+Mono:wght@400&family=Reem+Kufi:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<canvas id="crystal" aria-hidden="true"></canvas>
+<div class="grid-ov" aria-hidden="true"></div><div class="scan" aria-hidden="true"></div>
+<i class="reg tl"></i><i class="reg tr"></i><i class="reg bl"></i><i class="reg br"></i>
+
+<header class="nav">
+  <a class="brand" href="index.html" aria-label="Sharooq Al Jubail, home"><img src="assets/img/logo-color.png" alt="Sharooq Al Jubail"><small>Industrial &amp;<br>Contracting Services</small></a>
+  <nav class="menu" aria-label="Main"><a href="index.html">Home</a><a href="services.html">Services</a><a href="equipment.html">Equipment</a><a href="contact.html">Contact</a></nav>
+  <a class="btn" href="contact.html">Request a quote <span class="arr">→</span></a>
+  <button class="burger" aria-label="Menu"><i></i><i></i></button>
+</header>
+
+<main>
+<!-- 01 · Hero: our machines, built from particles -->
+<section class="hero" id="top">
+  <div class="hero-copy">
+    <p class="tag"><b>KSA</b>Saudi owned <em>/</em> Al Jubail <em>/</em> since 2010</p>
+    <h1>
+      <span class="line"><span>We keep</span></span>
+      <span class="line"><span class="swap" id="swap"><span class="on">pumps</span><span>power</span><span>steam</span><span>crews</span><span>plants</span></span></span>
+      <span class="line"><span class="voice uline" id="uline">running.</span></span>
+    </h1>
+    <p class="lede">Sixteen years in the Kingdom. Twelve service lines, one accountable crew. From a dewatering pump at 2 a.m. to a full shutdown fleet on a trailer by morning.</p>
+    <div class="ctas">
+      <a class="btn" href="contact.html">Request a quote <span class="arr">→</span></a>
+      <a class="btn ghost" href="#dive">See the work <span class="arr">↓</span></a>
+    </div>
+  </div>
+  <div class="hero-stage" data-cursor="Click to scatter">
+    <canvas id="swarm" aria-label="Sharooq equipment drawn in particles"></canvas>
+    <div class="hint-click"><i></i>Tap the machine</div>
+    <div class="machine-cap"><span class="n" id="mN">01</span><div><div class="t" id="mT">Diesel pump unit</div><div class="s" id="mS">Skid mounted · automatic control</div></div></div>
+  </div>
+  <div class="scroll-cue"><i></i>Scroll into the yard</div>
+</section>
+
+<!-- 02 · Proof strip -->
+<div class="strip" aria-label="Credentials">
+  <div class="row" id="stripA"></div>
+  <div class="row rev" id="stripB"></div>
+</div>
+
+<!-- 03 · Deep dive through the twelve services -->
+<section class="dive" id="dive">
+  <div class="dive-pin">
+    <div class="dive-head">
+      <p class="tag"><b>03</b>Twelve service lines</p>
+      <h2 class="h-l split" style="margin-top:14px">Fly through<br>the <span class="voice">whole</span> yard.</h2>
+    </div>
+    <div class="dive-world" id="world"></div>
+    <div class="dive-count"><span class="big" id="dN">01</span><div><div class="nm" id="dT">Civil Works</div><div class="sc" id="dS"></div></div></div>
+    <div class="dive-prog"><span class="mono" id="dC">01 of 12</span><div class="ticks" id="dTicks"></div></div>
+  </div>
+</section>
+
+<!-- 04 · On-site reel: real footage -->
+<section class="reel" id="reel">
+  <div class="reel-pin">
+    <div class="reel-head">
+      <div><p class="tag"><b>04</b>Filmed on our sites</p><h2 class="h-l split" style="margin-top:14px">No renders. <span class="voice">Just the work.</span></h2></div>
+      <p class="lede" style="max-width:34ch">Every clip below was shot by our own crews in Jubail. Scroll sideways through a normal week.</p>
+    </div>
+    <div class="reel-track" id="reelTrack">
+      <figure class="clip"><div class="vbox"><video muted loop playsinline preload="none" poster="assets/video/pump.jpg" data-src="assets/video/pump.mp4"></video><span class="live">On site</span></div><div class="cap"><b>Hooking up a diesel pump set</b><span>ISD yard</span></div><div class="refl"><video muted loop playsinline preload="none" data-src="assets/video/pump.mp4"></video></div></figure>
+      <figure class="clip tall"><div class="vbox"><video muted loop playsinline preload="none" poster="assets/video/dewater.jpg" data-src="assets/video/dewater.mp4"></video><span class="live">Dewatering</span></div><div class="cap"><b>Pit pumped dry</b><span>Field</span></div></figure>
+      <figure class="clip"><div class="vbox"><video muted loop playsinline preload="none" poster="assets/video/weld.jpg" data-src="assets/video/weld.mp4"></video><span class="live">Workshop</span></div><div class="cap"><b>Fabrication and welding</b><span>Steel</span></div><div class="refl"><video muted loop playsinline preload="none" data-src="assets/video/weld.mp4"></video></div></figure>
+      <figure class="clip tall"><div class="vbox"><video muted loop playsinline preload="none" poster="assets/video/jet.jpg" data-src="assets/video/jet.mp4"></video><span class="live">Hydro jetting</span></div><div class="cap"><b>Lance through a fouled line</b><span>Cleaning</span></div></figure>
+      <figure class="clip tall"><div class="vbox"><video muted loop playsinline preload="none" poster="assets/video/steam.jpg" data-src="assets/video/steam.mp4"></video><span class="live">Steam</span></div><div class="cap"><b>Steam up on a rental boiler</b><span>Shutdown</span></div></figure>
+      <figure class="clip"><div class="vbox"><video muted loop playsinline preload="none" poster="assets/video/forklift.jpg" data-src="assets/video/forklift.mp4"></video><span class="live">Yard</span></div><div class="cap"><b>Skids moved, checked, released</b><span>Rental</span></div><div class="refl"><video muted loop playsinline preload="none" data-src="assets/video/forklift.mp4"></video></div></figure>
+      <figure class="clip tall"><div class="vbox"><video muted loop playsinline preload="none" poster="assets/video/tower.jpg" data-src="assets/video/tower.mp4"></video><span class="live">Night shift</span></div><div class="cap"><b>Tower lights on</b><span>6 kW</span></div></figure>
+      <figure class="clip"><div class="vbox"><video muted loop playsinline preload="none" poster="assets/video/tanker.jpg" data-src="assets/video/tanker.mp4"></video><span class="live">Fleet</span></div><div class="cap"><b>Tanker ready to roll</b><span>Kingdom wide</span></div><div class="refl"><video muted loop playsinline preload="none" data-src="assets/video/tanker.mp4"></video></div></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 05 · How it works -->
+<section class="sec how-intro">
+  <p class="tag"><b>05</b>How the work actually works</p>
+  <h2 class="h-xl split" style="margin-top:18px">Scroll. <span class="voice" style="text-transform:none;color:var(--blue)">Watch it run.</span></h2>
+</section>
+
+<section class="how" id="how-dewater">
+  <div class="how-pin">
+    <div class="how-media"><video muted loop playsinline preload="none" poster="assets/video/dewater.jpg" data-src="assets/video/dewater.mp4"></video><div class="badge"><b>Live clip</b><span>Dewatering, Jubail</span></div></div>
+    <div class="how-diagram">
+      <p class="tag"><b>A</b>Dewatering</p>
+      <h3 class="h-l">Wet pit to <span class="voice">dry ground.</span></h3>
+      <svg viewBox="0 0 620 300" id="svgDew" aria-label="Dewatering diagram">
+        <defs>
+          <clipPath id="pitClip"><path d="M60 120 L110 270 L270 270 L320 120 Z"/></clipPath>
+          <linearGradient id="wat" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#6fb7e8"/><stop offset="1" stop-color="#2b6fae"/></linearGradient>
+          <pattern id="soil" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#e9e1d2"/><circle cx="3" cy="3" r="1" fill="#cbbfa8"/><circle cx="8" cy="7" r=".8" fill="#d8ccb6"/></pattern>
+        </defs>
+        <rect x="0" y="120" width="620" height="180" fill="url(#soil)"/>
+        <line x1="0" y1="120" x2="620" y2="120" stroke="#0c0c0d" stroke-width="1.2"/>
+        <path d="M60 120 L110 270 L270 270 L320 120" fill="#f6f2ea" stroke="#0c0c0d" stroke-width="1.2"/>
+        <g clip-path="url(#pitClip)"><rect id="water" x="40" y="132" width="300" height="160" fill="url(#wat)"/><path id="waveL" d="M40 132 q15 -6 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" fill="none" stroke="#bfe3ff" stroke-width="2"/></g>
+        <path id="suction" d="M190 258 L190 90 Q190 70 210 70 L380 70" fill="none" stroke="#0c0c0d" stroke-width="7" stroke-linecap="round"/>
+        <path class="flow" d="M190 258 L190 90 Q190 70 210 70 L380 70" fill="none" stroke="#6fb7e8" stroke-width="3" stroke-dasharray="10 12"/>
+        <image href="assets/cut/skid-white.webp" x="360" y="18" width="130" height="102"/>
+        <path id="discharge" d="M480 70 L560 70 Q580 70 580 90 L580 210" fill="none" stroke="#0c0c0d" stroke-width="7" stroke-linecap="round"/>
+        <path class="flow" d="M480 70 L560 70 Q580 70 580 90 L580 210" fill="none" stroke="#6fb7e8" stroke-width="3" stroke-dasharray="10 12"/>
+        <rect x="540" y="200" width="70" height="60" rx="4" fill="#fff" stroke="#0c0c0d" stroke-width="1.2"/>
+        <rect id="tankFill" x="541" y="259" width="68" height="0" fill="url(#wat)"/>
+        <text x="575" y="282" text-anchor="middle" font-family="Geist Mono" font-size="9" fill="#77776f">SETTLING TANK</text>
+        <text x="190" y="290" text-anchor="middle" font-family="Geist Mono" font-size="9" fill="#77776f">EXCAVATION PIT</text>
+        <text x="425" y="140" text-anchor="middle" font-family="Geist Mono" font-size="9" fill="#77776f">PUMP SET</text>
+      </svg>
+      <div class="meter"><div><b id="dewFlow">0</b><span>m³/hr · range 100 to 800</span></div><div><b id="dewLvl">100%</b><span>Pit water level</span></div></div>
+      <ol class="steps" id="dewSteps"><li><b>01</b><span>Survey the pit and sump</span></li><li><b>02</b><span>Lay suction and discharge</span></li><li><b>03</b><span>Prime and run</span></li><li><b>04</b><span>Pit dry, handed back</span></li></ol>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how-jet">
+  <div class="how-pin">
+    <div class="how-media"><video muted loop playsinline preload="none" poster="assets/video/jet.jpg" data-src="assets/video/jet.mp4"></video><div class="badge"><b>Live clip</b><span>Lance in a fouled line</span></div></div>
+    <div class="how-diagram">
+      <p class="tag"><b>B</b>Hydro jetting</p>
+      <h3 class="h-l">Fouled tubes, <span class="voice">bright metal.</span></h3>
+      <svg viewBox="0 0 620 300" id="svgJet" aria-label="Hydro jetting diagram">
+        <circle cx="170" cy="150" r="128" fill="#eceef1" stroke="#0c0c0d" stroke-width="1.2"/>
+        <circle cx="170" cy="150" r="118" fill="none" stroke="#b9bdc4" stroke-width="1"/>
+        <g id="tubes"></g>
+        <g id="lance"><circle r="9" fill="none" stroke="#f7931e" stroke-width="2"/><line x1="-16" x2="16" stroke="#f7931e" stroke-width="1"/><line y1="-16" y2="16" stroke="#f7931e" stroke-width="1"/></g>
+        <text x="170" y="296" text-anchor="middle" font-family="Geist Mono" font-size="9" fill="#77776f">TUBE SHEET, FRONT VIEW</text>
+        <g transform="translate(470 160)">
+          <path d="M-110 0 A110 110 0 0 1 110 0" fill="none" stroke="#e1e1dc" stroke-width="14"/>
+          <path id="gaugeArc" d="M-110 0 A110 110 0 0 1 110 0" fill="none" stroke="#f7931e" stroke-width="14" stroke-dasharray="346" stroke-dashoffset="346"/>
+          <line id="needle" x1="0" y1="0" x2="-92" y2="0" stroke="#0c0c0d" stroke-width="3" stroke-linecap="round"/>
+          <circle r="8" fill="#0c0c0d"/>
+          <text x="-110" y="22" text-anchor="middle" font-family="Geist Mono" font-size="9" fill="#77776f">0</text>
+          <text x="110" y="22" text-anchor="middle" font-family="Geist Mono" font-size="9" fill="#77776f">40K</text>
+          <text x="0" y="-122" text-anchor="middle" font-family="Geist Mono" font-size="9" fill="#77776f">PSI</text>
+        </g>
+      </svg>
+      <div class="meter"><div><b id="jetPsi">0</b><span>psi · up to 40,000</span></div><div><b id="jetTubes">0</b><span>Tubes cleared</span></div></div>
+      <ol class="steps" id="jetSteps"><li><b>01</b><span>Isolate and open up</span></li><li><b>02</b><span>Rig lance or hydro milling</span></li><li><b>03</b><span>Jet at pressure</span></li><li><b>04</b><span>Inspect and box up</span></li></ol>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how-flush">
+  <div class="how-pin">
+    <div class="how-media"><img src="assets/photo/oil-flushing.webp" alt="Oil flushing rig on site"><div class="badge"><b>Site photo</b><span>Oil flushing loop</span></div></div>
+    <div class="how-diagram">
+      <p class="tag"><b>C</b>Oil flushing and chemical cleaning</p>
+      <h3 class="h-l">Dirty loop to <span class="voice">clean class.</span></h3>
+      <svg viewBox="0 0 620 300" id="svgFlush" aria-label="Oil flushing loop diagram">
+        <defs><linearGradient id="fl" x1="0" x2="1"><stop offset="0" id="flA" stop-color="#7a4a12"/><stop offset="1" id="flB" stop-color="#a2671c"/></linearGradient></defs>
+        <path id="loop" d="M90 70 H530 Q560 70 560 100 V210 Q560 240 530 240 H90 Q60 240 60 210 V100 Q60 70 90 70 Z" fill="none" stroke="#0c0c0d" stroke-width="9"/>
+        <path id="loopFlow" d="M90 70 H530 Q560 70 560 100 V210 Q560 240 530 240 H90 Q60 240 60 210 V100 Q60 70 90 70 Z" fill="none" stroke="url(#fl)" stroke-width="5" stroke-dasharray="14 10"/>
+        <g transform="translate(150 70)"><rect x="-46" y="-34" width="92" height="68" rx="8" fill="#fff" stroke="#0c0c0d" stroke-width="1.2"/><rect id="resFill" x="-44" y="-6" width="88" height="38" rx="4" fill="url(#fl)"/><text y="52" text-anchor="middle" font-family="Geist Mono" font-size="9" fill="#77776f">RESERVOIR</text></g>
+        <g transform="translate(320 70)"><circle r="30" fill="#fff" stroke="#0c0c0d" stroke-width="1.2"/><g id="impeller"><path d="M0 -22 Q10 -8 0 0 Q-10 -8 0 -22 M22 0 Q8 10 0 0 Q8 -10 22 0 M0 22 Q-10 8 0 0 Q10 8 0 22 M-22 0 Q-8 -10 0 0 Q-8 10 -22 0" fill="#f7931e"/></g><text y="48" text-anchor="middle" font-family="Geist Mono" font-size="9" fill="#77776f">PUMP</text></g>
+        <g transform="translate(470 70)"><rect x="-22" y="-38" width="44" height="76" rx="10" fill="#e6e8eb" stroke="#0c0c0d" stroke-width="1.2"/><line x1="-14" x2="14" y1="-20" y2="-20" stroke="#9aa0a8"/><line x1="-14" x2="14" y1="-6" y2="-6" stroke="#9aa0a8"/><line x1="-14" x2="14" y1="8" y2="8" stroke="#9aa0a8"/><text y="54" text-anchor="middle" font-family="Geist Mono" font-size="9" fill="#77776f">FILTER</text></g>
+        <g transform="translate(310 240)"><rect x="-120" y="-24" width="240" height="48" rx="24" fill="#fff" stroke="#0c0c0d" stroke-width="1.2"/><g stroke="#b9bdc4">
+          <line x1="-100" x2="100" y1="-10" y2="-10"/><line x1="-100" x2="100" y1="0" y2="0"/><line x1="-100" x2="100" y1="10" y2="10"/></g>
+          <text y="44" text-anchor="middle" font-family="Geist Mono" font-size="9" fill="#77776f">LUBE OIL SYSTEM, TURBINE OR COMPRESSOR</text></g>
+        <g transform="translate(60 155)"><rect x="-26" y="-14" width="52" height="28" rx="6" fill="#0c0c0d"/><text id="nas" y="5" text-anchor="middle" font-family="Geist Mono" font-size="11" fill="#f7931e">SAMPLE</text></g>
+      </svg>
+      <div class="meter"><div><b id="flushClean">0%</b><span>Toward target cleanliness</span></div><div><b>NAS · ISO</b><span>1638 and 4406 counter on site</span></div></div>
+      <ol class="steps" id="flushSteps"><li><b>01</b><span>Connect the temporary loop</span></li><li><b>02</b><span>Circulate and heat</span></li><li><b>03</b><span>Filter and sample</span></li><li><b>04</b><span>Report the clean class</span></li></ol>
+    </div>
+  </div>
+</section>
+
+<!-- 06 · Load and go -->
+<section class="haul" id="haul">
+  <div class="haul-pin">
+    <div class="haul-sky"></div><div class="haul-sun"></div>
+    <div class="haul-skyline" id="skyline"></div>
+    <div class="haul-road" id="road"></div>
+    <canvas id="dust"></canvas>
+    <div class="truck" id="truck"><img src="assets/cut/truck-flatbed.webp" alt="Sharooq flatbed loaded with orange pump skids"><span class="shadow"></span></div>
+    <div class="haul-copy"><p class="tag"><b>06</b>Mobilisation</p><h2 class="h-l split" style="margin-top:14px">Loaded at the yard.<br><span class="voice">On site by morning.</span></h2></div>
+    <div class="haul-km"><b id="haulStage">Jubail yard</b><span id="haulSub">Skids secured and inspected</span></div>
+    <div class="tankers"><div><b>Vacuum tanker</b><span>12 to 22 m³</span></div><div><b>Water tanker</b><span>15 to 30 t</span></div><div><b>Diesel tanker</b><span>5 to 15 t</span></div></div>
+  </div>
+</section>
+
+<!-- 07 · Rental fleet -->
+<section class="fleet" id="fleet">
+  <div class="fleet-pin">
+    <div class="fleet-head">
+      <div><p class="tag"><b>07</b>Equipment rental</p><h2 class="h-l split" style="margin-top:14px">Our fleet, <span class="voice">our paint.</span></h2></div>
+      <a class="btn ghost" href="equipment.html">Full catalogue <span class="arr">→</span></a>
+    </div>
+    <div class="fleet-track" id="fleetTrack"></div>
+  </div>
+</section>
+
+<!-- 08 · Manpower and facilities -->
+<section class="sec crew" id="crew">
+  <div class="crew-photos">
+    <figure class="a" data-cursor="Our crew"><img data-parallax src="assets/photo/crew-boiler.webp" alt="Sharooq crew at a rental boiler"></figure>
+    <figure class="b"><img data-parallax src="assets/photo/crew-ppe.webp" alt="Crew briefing on site"></figure>
+    <figure class="c"><img data-parallax src="assets/photo/chem-suit3.webp" alt="Chemical handling in full protective suits"></figure>
+  </div>
+  <div>
+    <p class="tag"><b>08</b>Manpower and facility management</p>
+    <h2 class="h-l split" style="margin:14px 0 16px">People who <span class="voice">read the permit</span> before the drawing.</h2>
+    <p class="lede reveal">Trade-tested crews for shutdowns, projects and long-term facility contracts, mobilised with their PPE, their certificates and a supervisor who answers the phone.</p>
+    <div class="roles reveal"><span>Engineers</span><span>Technicians</span><span>Machine operators</span><span>LV and HV drivers</span><span>QA and QC personnel</span><span>Fabricators</span><span>Welders</span><span>Skilled labour</span><span>Chemists on site</span></div>
+    <div class="facility reveal"><div><b>i</b><span>Janitorial</span></div><div><b>ii</b><span>Housekeeping</span></div><div><b>iii</b><span>Hospitality</span></div><div><b>iv</b><span>Pantry</span></div><div><b>v</b><span>Waste management</span></div></div>
+  </div>
+</section>
+
+<!-- 09 · Saudi owned -->
+<section class="sec ksa" id="ksa">
+  <div class="flag-wrap"><span class="flag-pole"></span><canvas id="flag" aria-label="Flag of the Kingdom of Saudi Arabia"></canvas></div>
+  <div>
+    <p class="tag"><b>09</b>Saudi owned · Jubail built</p>
+    <h2 class="h-l split" style="margin-top:14px">Founded in the Kingdom. <span class="voice">Built for its plants.</span></h2>
+    <p class="ar-big">شروق الجبيل العالمية للمقاولات العامة</p>
+    <p class="lede reveal">Founded in 2010 by a Saudi visionary. Sharooq means sunrise: a new beginning, every shift.</p>
+    <div class="addr reveal">
+      <div><i>a</i><p><b>Head office</b><span>Building 8036, 2nd Floor, King Khalid Bin Abdul Aziz Road, Taybah, Al Jubail 35513</span></p></div>
+      <div><i>b</i><p><b>Operations support office</b><span>Building 7117, Prince Mashhoor Bin Abdulaziz Street, Al Merqab, Al Jubail 35514</span></p></div>
+      <div><i>c</i><p><b>ISD operational yard</b><span>Al Rashid Industrial Area, near Al Yarmouq, King Fahd Industrial Port, Al Jubail</span></p></div>
+    </div>
+    <p class="coords">27.0° N · 49.6° E · <span data-clock></span></p>
+  </div>
+</section>
+
+<!-- 10 · Clients -->
+<section class="sec" id="clients" style="padding-bottom:4vh">
+  <p class="tag"><b>10</b>Trusted on site by</p>
+  <div class="orbit-wrap" data-cursor="Drag to spin">
+    <div class="orbit" id="orbit"></div>
+    <div class="orbit-core"><h2 class="h-l">Sixteen <span class="voice">clients</span><br>one standard.</h2></div>
+  </div>
+</section>
+<div class="marquee" aria-hidden="true"><div class="row" id="logoRow"></div></div>
+
+<!-- 11 · Close -->
+<section class="sec close">
+  <p class="tag"><b>11</b>Your plant, our crew</p>
+  <h2 class="h-xl split" style="margin-top:18px">Let's get your plant <span class="voice">running.</span></h2>
+  <div class="close-grid">
+    <a href="tel:+966133612314"><b>Office</b><span>+966 13 361 2314</span><small>Sunday to Thursday</small></a>
+    <a href="mailto:info@sharooqaljubail.com"><b>Email</b><span>info@sharooqaljubail.com</span><small>Quotes and enquiries</small></a>
+    <a href="contact.html"><b>Visit</b><span>Three bases in Al Jubail</span><small>Offices and ISD yard →</small></a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div><img src="assets/img/logo-color.png" alt="Sharooq Al Jubail"><p class="ar">شروق الجبيل العالمية للمقاولات العامة</p><p>Sharooq Al Jubail International General Contracting Est.</p></div>
+  <div><h4>Explore</h4><a href="services.html">Services</a><a href="equipment.html">Equipment</a><a href="contact.html">Contact</a></div>
+  <div><h4>Reach us</h4><a href="tel:+966133612314">+966 13 361 2314</a><a href="mailto:info@sharooqaljubail.com">info@sharooqaljubail.com</a></div>
+  <div><h4>Certified</h4><p>ISO 9001 · Quality</p><p>ISO 14001 · Environment</p><p>ISO 45001 · Safety</p></div>
+  <div class="legal"><span>© 2026 Sharooq Al Jubail</span><span>Driven by service. Focused on you.</span><span>Jubail <span data-clock></span></span></div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module" src="assets/js/home.js"></script>
+</body>
+</html>
