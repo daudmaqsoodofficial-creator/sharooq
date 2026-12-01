@@ -142,7 +142,7 @@ hr.rule{border:0;height:1px;background:var(--hair2)}
 @keyframes roll{to{transform:translateX(-50%)}}
 
 /* ---------- deep dive tunnel ---------- */
-.dive{height:640vh}
+.dive{height:1200vh}
 .dive-pin{position:sticky;top:0;height:100vh;overflow:hidden;perspective:900px;perspective-origin:50% 45%}
 .dive-world{position:absolute;inset:0;transform-style:preserve-3d}
 .card3d{position:absolute;left:50%;top:46%;width:min(40vw,520px);aspect-ratio:4/3;margin:calc(min(40vw,520px) * -.375) 0 0 calc(min(40vw,520px) * -.5);
@@ -159,8 +159,9 @@ hr.rule{border:0;height:1px;background:var(--hair2)}
 .dive-count .sc{font:400 13px/1.5 var(--text);color:var(--mute);max-width:40ch;margin-top:8px}
 .dive-prog{position:absolute;right:var(--gut);bottom:40px;z-index:4;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
 .dive-prog .ticks{display:flex;gap:5px}
-.dive-prog .ticks i{width:16px;height:3px;background:var(--hair2);transition:background .3s,width .4s var(--ease)}
-.dive-prog .ticks i.on{background:var(--sun);width:34px}
+.dive-prog .ticks i{width:8px;height:3px;background:var(--hair2);transition:background .3s,width .4s var(--ease)}
+.dive-prog .ticks i.on{background:var(--sun);width:26px}
+.card3d.sub figcaption span{color:var(--sun)}
 
 /* ---------- on-site reel ---------- */
 .reel{height:420vh}

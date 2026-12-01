@@ -187,21 +187,40 @@ const SERVICES = [
   ['Tanker Services', 'Vacuum tankers, super suckers, water and diesel tankers', '10-tanker'],
   ['Shutdown Rentals', 'Pumps, steam boilers, compressors, generators, holding tanks, nitrogen units', '11-shutdown'],
   ['Industrial Services', 'Chemical cleaning, oil flushing, hydro jetting, decontamination, hydrotesting', '12-industrial'],
+  // the Industrial Services Division in depth: twelve sub-services, from the Company Profile and the Register Film
+  ['Chemical Cleaning', 'Piping of all metallurgies, boilers, vessels and heat exchangers', 'ind/i01-chemical-cleaning', 1],
+  ['Oil Flushing', 'Compressor, seal oil and turbine lube systems, particle counted to NAS 1638 and ISO 4406', 'ind/i02-oil-flushing', 2],
+  ['Disinfection', 'Fire water, ventilation ducts, drainage, potable water and chillers, lab tested on site', 'ind/i03-disinfection', 3],
+  ['Chemical Handling', 'Acids, alkalis, DMDS sulphiding and solvents, run by chemical engineers', 'ind/i04-chemical-handling', 4],
+  ['Tank Neutralisation', '3D nozzle and robotic cleaning, desludging, floating and fixed roof tanks', 'ind/i05-tank-neutralisation', 5],
+  ['Hydro Jetting', 'High pressure water jetting to 40,000 psi, hydro milling, lancing, steam jetting', 'ind/i06-hydro-jetting', 6],
+  ['Dewatering', 'Ponds, sumps and pits. Centrifugal 100 to 800 m³/hr, submersible 50 to 300 m³/hr', 'ind/i07-dewatering', 7],
+  ['Decontamination', 'LEL, H₂S and pyrophoric. Liquid and vapour phase, crude to olefins units', 'ind/i08-decontamination', 8],
+  ['Hydrotesting', '300 to 4,000 psi on site, with oxygen scavenger against internal rust', 'ind/i09-hydrotesting', 9],
+  ['On-site Laboratory', 'pH, TDS, COD, BOD, chlorides, E. coli and TSS measured at the job', 'ind/i10-onsite-laboratory', 10],
+  ['Steam Supply', 'Rental steam boilers, 2 to 6 tons per hour, commissioned and run', 'ind/i11-steam-supply', 11],
+  ['Industrial Equipment Rental', 'Pumps, generators, tanks, compressors and tower lights', 'ind/i12-equipment-rental', 12],
 ];
+const MAIN = 12;
+const label = (s, i) => s[3] ? `12.${String(s[3]).padStart(2, '0')}` : String(i + 1).padStart(2, '0');
 function dive(){
   const world = $('#world'), GAP = 1100, n = SERVICES.length;
-  const offs = [[-.9,.2],[.95,-.25],[-.6,-.55],[.7,.45],[-.95,-.1],[.55,-.5],[-.7,.5],[.95,.1],[-.45,-.45],[.8,.4],[-.9,.35],[.3,-.4]];
+  // the first card opens on the right so the heading on the left stays clear
+  const base = [[.55,.22],[.95,-.25],[-.6,-.55],[.7,.45],[-.95,-.1],[.55,-.5],[-.7,.5],[.95,.1],[-.45,-.45],[.8,.4],[-.9,.35],[.3,-.4]];
+  const offs = SERVICES.map((s, i) => base[i % base.length]);
   const cards = SERVICES.map((s, i) => {
-    const f = document.createElement('figure'); f.className = 'card3d glare';
-    f.innerHTML = `<img src="assets/img/${s[2]}.webp" alt="${s[0]}" loading="lazy"><figcaption><b>${s[0]}</b><span>${String(i+1).padStart(2,'0')} / 12</span></figcaption>`;
+    const f = document.createElement('figure'); f.className = 'card3d glare' + (s[3] ? ' sub' : '');
+    f.innerHTML = `<img src="assets/img/${s[2]}.webp" alt="${s[0]}" loading="lazy"><figcaption><b>${s[0]}</b><span>${s[3] ? 'ISD · ' : ''}${label(s, i)}</span></figcaption>`;
     world.appendChild(f); return f;
   });
+  const head = $('.dive-head');
   const ticks = $('#dTicks'); ticks.innerHTML = SERVICES.map(() => '<i></i>').join('');
   let shown = -1;
   const show = i => {
     if (i === shown) return; shown = i;
     gsap.timeline().to(['#dN', '#dT', '#dS'], { y: -20, opacity: 0, duration: .25, stagger: .03 })
-      .add(() => { $('#dN').textContent = String(i+1).padStart(2,'0'); $('#dT').textContent = SERVICES[i][0]; $('#dS').textContent = SERVICES[i][1]; $('#dC').textContent = `${String(i+1).padStart(2,'0')} of 12`; })
+      .add(() => { const s = SERVICES[i]; $('#dN').textContent = label(s, i); $('#dT').textContent = s[0]; $('#dS').textContent = s[1];
+        $('#dC').textContent = s[3] ? `Industrial Services · ${s[3]} of 12` : `${String(i+1).padStart(2,'0')} of ${MAIN}`; })
       .to(['#dN', '#dT', '#dS'], { y: 0, opacity: 1, duration: .5, ease: 'expo.out', stagger: .05 });
     [...ticks.children].forEach((t, k) => t.classList.toggle('on', k === i));
   };
@@ -217,6 +236,8 @@ function dive(){
       c.style.visibility = gone && near > 0 ? 'visible' : 'hidden';
     });
     show(Math.min(n - 1, Math.max(0, Math.round(p * (n - .4) - .15))));
+    // the heading makes way as soon as the flight starts
+    const h = Math.max(0, 1 - p * 40); head.style.opacity = h; head.style.transform = `translateY(${(1 - h) * -30}px)`; head.style.pointerEvents = h ? '' : 'none';
   };
   place(0);
   ScrollTrigger.create({ trigger: '.dive', start: 'top top', end: 'bottom bottom', scrub: true, onUpdate: s => place(s.progress) });
