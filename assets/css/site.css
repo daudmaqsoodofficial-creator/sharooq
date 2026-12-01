@@ -105,7 +105,7 @@ hr.rule{border:0;height:1px;background:var(--hair2)}
 .hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:center;gap:2vw;padding:120px var(--gut) 60px}
 .hero-copy{position:relative;z-index:3}
 .hero .tag{margin-bottom:28px}
-.hero h1{font:800 clamp(52px,7.4vw,132px)/.88 var(--disp);letter-spacing:-.05em;text-transform:uppercase}
+.hero h1{font:800 clamp(44px,6vw,112px)/.88 var(--disp);letter-spacing:-.05em;text-transform:uppercase}
 .hero h1 .line{display:block;overflow:hidden;padding-bottom:.06em}
 .hero h1 .line>span{display:inline-block}
 .swap{position:relative;display:inline-grid!important;vertical-align:top}

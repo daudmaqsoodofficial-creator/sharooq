@@ -14,6 +14,16 @@ const MACHINES = [
   ['holding-tank', 'Holding tank',            '5 to 80 m³'],
   ['pump-cart',    'Pneumatic pump cart',     '5 to 500 m³/hr'],
   ['tower-light',  'Tower light',             '6 kW · night shifts'],
+  ['pump-red',     'Centrifugal pump skid',   'Electric drive · 4,550 kg'],
+  ['truck-flatbed','Flatbed trailer',         'Loaded with our pump skids'],
+  ['truck-load',   'Low-bed trailer',         'Heavy haul · equipment mobilisation'],
+  ['tanker-vac',   'Vacuum tanker',           '12 to 22 m³'],
+  ['truck-crane',  'Boom truck',              'Lift and haul'],
+  ['forklift',     'Forklift',                'Yard and site handling'],
+  ['wheel-loader', 'Wheel loader',            'Earthmoving · loading'],
+  ['excavator',    'Excavator',               'Excavation · trenching'],
+  ['man-lift',     'Man-lift',                'Work at height'],
+  ['container',    'Site container',          'Office or store on site'],
 ];
 async function swarm(){
   const canvas = $('#swarm'); if (!canvas) return;
@@ -131,6 +141,15 @@ async function swarm(){
 /* ---------- headline word swap and underline ---------- */
 function headline(){
   const words = [...document.querySelectorAll('#swap > span')];
+  // shrink the headline until the widest rotating word fits its column, so no letter is ever clipped
+  const h1 = $('.hero h1'), col = $('.hero-copy');
+  const fit = () => {
+    h1.style.fontSize = '';
+    let fs = parseFloat(getComputedStyle(h1).fontSize);
+    const widest = () => Math.max(...words.map(w => w.scrollWidth), ...[...h1.querySelectorAll('.line > span')].map(s => s.scrollWidth));
+    while (widest() > col.clientWidth - 8 && fs > 30){ fs -= 2; h1.style.fontSize = fs + 'px'; }
+  };
+  document.fonts.ready.then(fit); addEventListener('resize', fit);
   let i = 0;
   gsap.set(words.slice(1), { yPercent: 100, opacity: 0 });
   setInterval(() => {
