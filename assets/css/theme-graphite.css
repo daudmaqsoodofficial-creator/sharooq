@@ -1,0 +1,96 @@
+/* ==========================================================================
+   Theme: graphite. Near-black, never pure black; layered over site.css.
+   Remove this file's <link> to return to the white paper theme.
+   ========================================================================== */
+:root{
+  --paper:#17181c; --paper2:#1f2126; --ink:#ecebe6; --ink2:#c9c8c1; --mute:#8e8d87;
+  --hair:rgba(236,235,230,.10); --hair2:rgba(236,235,230,.22);
+  --blue:#8a8dff;            /* brand blue, lifted so it reads on graphite */
+  --surface:#202227; --surface2:#26292f; --glow:rgba(247,147,30,.42);
+}
+body{background:radial-gradient(1200px 800px at 70% -10%,#22242a 0%,var(--paper) 60%) fixed,var(--paper)}
+::selection{background:var(--sun);color:#111}
+
+/* official blue and orange mark on graphite: a soft halo lifts the wordmark without a plate */
+.brand img,.foot img{filter:drop-shadow(0 0 1px rgba(255,255,255,.95)) drop-shadow(0 0 1px rgba(255,255,255,.9)) drop-shadow(0 0 14px rgba(255,255,255,.18))}
+.reg:before,.reg:after{background:var(--ink)}
+.scan{background:linear-gradient(180deg,transparent,rgba(247,147,30,.06) 50%,transparent)}
+
+/* nav and buttons */
+.nav.glass{background:rgba(23,24,28,.72);box-shadow:0 0 0 1px var(--hair),0 18px 40px -24px rgba(0,0,0,.7)}
+.menu a[aria-current="page"]{background:var(--ink);color:#16171a}
+.btn{background:var(--ink);color:#16171a}
+.btn:hover{color:#16171a}
+.btn .arr{color:#16171a}
+.btn:hover .arr{background:#16171a;color:var(--sun)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost .arr{background:var(--ink);color:#16171a}
+.burger{background:var(--ink)}.burger i{background:#16171a}
+body.menu-open .menu{background:var(--surface)!important}
+.tag b{background:var(--ink);color:#16171a}
+.steel-text{background:linear-gradient(100deg,#ecebe6 0%,#ecebe6 40%,#8b9099 48%,#ffffff 50%,#8b9099 52%,#ecebe6 60%,#ecebe6 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text}
+.glare:after{background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent)}
+
+/* surfaces that were white */
+.strip{background:rgba(23,24,28,.6)}
+.card3d,.logo3d,.item,.facility div,.close-grid a,.close-grid div,.people div,.tankers div{background:var(--surface);box-shadow:0 0 0 1px var(--hair),0 30px 60px -30px rgba(0,0,0,.8)}
+.logo3d{background:rgba(236,235,230,.94)}                  /* client logos keep their true colours on a light chip */
+.logo3d img{filter:grayscale(1) contrast(1.2) brightness(.55);opacity:.9}
+.logo3d:hover img{filter:none}
+.marquee img{filter:grayscale(1) invert(1) brightness(1.6);opacity:.55}
+.marquee img:hover{filter:none;opacity:1}
+.steps li{background:rgba(32,34,39,.7);border-color:var(--hair)}
+.steps li.on{background:var(--ink);color:#16171a;border-color:var(--ink)}
+.clip .live,.how-media .badge{background:rgba(23,24,28,.85);color:var(--ink)}
+.clip .vbox,.how-media,.svc-media,.crew-photos figure{box-shadow:0 0 0 1px var(--hair),0 40px 80px -40px rgba(0,0,0,.9)}
+.roles span{background:rgba(32,34,39,.7)}
+.roles span:hover{background:var(--ink);color:#16171a}
+.filters button.on,.filters button:hover,.svc-index a.on,.svc-index a:hover{background:var(--ink);color:#16171a}
+.svc-index{background:rgba(23,24,28,.82)}
+.form input,.form select,.form textarea{background:var(--surface);color:var(--ink)}
+.map{box-shadow:0 0 0 1px var(--hair)}
+.map iframe{filter:invert(.92) hue-rotate(180deg) grayscale(.5) contrast(.9)}
+.foot{background:rgba(20,21,25,.9)}
+.unit .spec{border-top-color:var(--ink);background:linear-gradient(180deg,var(--paper),transparent)}
+.unit .pedestal:before{background:radial-gradient(ellipse,rgba(0,0,0,.6),transparent 70%)}
+.unit img.r{opacity:.2}
+.item .ph{background:radial-gradient(ellipse 60% 30% at 50% 92%,rgba(0,0,0,.5),transparent 70%)}
+.orbit-core{text-shadow:0 0 30px var(--paper),0 0 12px var(--paper)}
+.curtain i{background:#0f1013}.curtain i:nth-child(2n){background:#1c1e23}
+
+/* diagrams: re-ink the drawings for graphite */
+.how-diagram svg [fill="#fff"],.how-diagram svg [fill="#ffffff"]{fill:var(--surface2)}
+.how-diagram svg [fill="#f6f2ea"]{fill:#26231f}
+.how-diagram svg [fill="#eceef1"],.how-diagram svg [fill="#e6e8eb"]{fill:#2c3036}
+.how-diagram svg [stroke="#0c0c0d"]{stroke:#d9d8d2}
+.how-diagram svg [fill="#0c0c0d"]{fill:#d9d8d2}
+.how-diagram svg text{fill:#9a9993}
+.how-diagram svg #nas{fill:#f7931e}
+.how-diagram svg [stroke="#e1e1dc"]{stroke:#2f3238}
+#soil rect{fill:#2a2622}#soil circle{fill:#3b352e}
+
+/* mobilisation sky at dusk on graphite */
+.haul-sky{background:linear-gradient(180deg,#17181c 0%,#221d18 62%,#3a2716 100%)}
+.haul-sun{background:radial-gradient(circle,#f7931e 0%,rgba(247,147,30,.35) 35%,transparent 68%);opacity:.55}
+.haul-skyline svg path{fill:#ecebe6}
+.haul-road{background:linear-gradient(180deg,#2a2b30,#1d1e22)}
+.haul-road:before{background:repeating-linear-gradient(90deg,#d8d6cf 0 70px,transparent 70px 140px);background-position:var(--road,0) 0;opacity:.8}
+.haul-road:after{background:rgba(255,255,255,.12)}
+
+/* page particles sit with the crystal layer */
+#dots{position:fixed;inset:0;width:100vw;height:100vh;z-index:1;pointer-events:none}
+
+/* ---------- landing letters ---------- */
+.split .w{overflow:visible}
+.split .c{display:inline-block;will-change:transform}
+.split[data-letters]{cursor:pointer}
+
+/* ---------- card glare, glow and corner sparks ---------- */
+.fx-card{--gx:50%;--gy:50%}
+.fx-card:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.6px;pointer-events:none;z-index:6;opacity:0;transition:opacity .45s;
+  background:radial-gradient(260px circle at var(--gx) var(--gy),rgba(255,206,120,1),rgba(247,147,30,.55) 30%,rgba(247,147,30,.08) 60%,transparent 75%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.fx-card:hover:before{opacity:1}
+.fx-card{transition:box-shadow .5s,transform .5s var(--ease)}
+.fx-card:hover{box-shadow:0 0 0 1px rgba(247,147,30,.35),0 0 50px -6px var(--glow),0 30px 60px -30px rgba(0,0,0,.9)}
+#sparks{position:fixed;inset:0;width:100vw;height:100vh;z-index:250;pointer-events:none}

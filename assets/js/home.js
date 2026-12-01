@@ -58,7 +58,7 @@ async function swarm(){
   size(); addEventListener('resize', size);
 
   // start as a swirling ring of blue and orange dust, like a sunrise halo
-  const blue = new THREE.Color('#1e1eb0'), sun = new THREE.Color('#f7931e'), ink = new THREE.Color('#2a2a2c');
+  const blue = new THREE.Color('#8a8dff'), sun = new THREE.Color('#f7931e'), ink = new THREE.Color('#ecebe6');
   for (let i = 0; i < N; i++){
     const a = Math.random() * Math.PI * 2, r = 200 + (Math.random() - .5) * 90 * Math.random();
     pos[i*3] = Math.cos(a) * r * 1.25; pos[i*3+1] = Math.sin(a) * r * .55; pos[i*3+2] = (Math.random() - .5) * 160;
@@ -89,9 +89,9 @@ async function swarm(){
       tgt[p*3] = (s.pix[k] + jx - s.cw / 2) * scale;
       tgt[p*3+1] = -(s.pix[k+1] + jy - s.ch / 2) * scale + H * .04;
       tgt[p*3+2] = (Math.random() - .5) * 8;
-      // deepen tones so pale paint still reads against white paper
-      const l = (s.pix[k+2] * .3 + s.pix[k+3] * .59 + s.pix[k+4] * .11) / 255, dk = l > .7 ? .62 : .86;
-      tcol[p*3] = Math.pow(s.pix[k+2] / 255, 1.35) * dk; tcol[p*3+1] = Math.pow(s.pix[k+3] / 255, 1.35) * dk; tcol[p*3+2] = Math.pow(s.pix[k+4] / 255, 1.35) * dk;
+      // on graphite: keep true colours, lift near-black engine parts so they still read as metal
+      const l = (s.pix[k+2] * .3 + s.pix[k+3] * .59 + s.pix[k+4] * .11) / 255, lift = l < .22 ? .2 - l * .5 : 0;
+      tcol[p*3] = Math.min(1, s.pix[k+2] / 255 + lift); tcol[p*3+1] = Math.min(1, s.pix[k+3] / 255 + lift); tcol[p*3+2] = Math.min(1, s.pix[k+4] / 255 + lift * 1.15);
       if (burst){ const a = Math.random() * 6.283, b = Math.random() * 3.14; vel[p*3] += Math.cos(a) * Math.sin(b) * 22; vel[p*3+1] += Math.sin(a) * Math.sin(b) * 22; vel[p*3+2] += Math.cos(b) * 30; }
       else { const ang = Math.atan2(pos[p*3+1], pos[p*3]); vel[p*3] += -Math.sin(ang) * 6; vel[p*3+1] += Math.cos(ang) * 6; }
     }

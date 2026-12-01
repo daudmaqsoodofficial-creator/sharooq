@@ -1,5 +1,6 @@
 /* Shared engine for every page: smooth scroll, crystal background, cursor, nav, reveals, transitions. */
 import * as THREE from 'three';
+import { letters } from './fx.js';
 
 const gsap = window.gsap, ScrollTrigger = window.ScrollTrigger;
 gsap.registerPlugin(ScrollTrigger);
@@ -108,10 +109,8 @@ export function split(el){
   return el.querySelectorAll('.w>span');
 }
 function reveals(){
-  document.querySelectorAll('.split').forEach(el => {
-    const parts = split(el);
-    gsap.to(parts, { y: 0, duration: 1.2, ease: 'expo.out', stagger: .045, scrollTrigger: { trigger: el, start: 'top 85%' } });
-  });
+  // headings land letter by letter (fx.js); click one to scatter it
+  document.querySelectorAll('.split').forEach(el => letters(el));
   document.querySelectorAll('.reveal').forEach(el => {
     gsap.to(el, { opacity: 1, y: 0, duration: 1.2, ease: 'expo.out', delay: +(el.dataset.d || 0), scrollTrigger: { trigger: el, start: 'top 88%' } });
   });
